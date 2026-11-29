@@ -270,7 +270,7 @@ failed -> archived          （确认终止）
 每张执行卡的业务动作（转存、导入、平台发布等）完成后，**必须在同一执行轮内**完成全部收尾：
 
 - 索引：锁内 `worker rebuild` + `worker reconcile`（`in_sync=true`）；
-- 产物：`report.md`、`batch-manifest.json`、`yunji-index.jsonl`（放量卡）/ 对应交付清单；
+- 产物：`report.md`、`batch-manifest.json`、`index.jsonl`（放量卡）/ 对应交付清单；
 - 事实源：`task.md` 置 `done` 并补完成时间与批次结果；
 - 流程：通知移入 `done/`，投递 `EVENT-task.completed`。
 
