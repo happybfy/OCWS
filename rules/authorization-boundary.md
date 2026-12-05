@@ -134,6 +134,7 @@
 - **编排层不产生 `NOTICE-*`**（派工 = Planner），也不写 `task.md` / `project.md`（事实源 = Planner）。
 - 编排层向 Planner 下需求（`REQ-TEAM-<n>-*`），对外汇报用 `REPORT-TEAM-<n>-*`。
 - **升级路径**：执行者/门禁者（队内）→ Planner → Captain（本队主管）→ Supervisor（跨队/全局）→ Sponsor（人类）。
+- **直接升级（2026-12-06 起）**：任何队员遇到卡点，可直接向 Supervisor 投 `ESCALATE-*` 到 `00-system/inbox/`（抄送项目 `outbox/` + 计划者 `INFO-*`），不必等人类或队长转呈；Supervisor 按 `rules/direct-escalation.md` 分级裁定，L0/L1 先处置后汇报，L2/L3 报人类批准。
 - 跨队共用资源（共用宿主、共享 GitLab、共享文件服务器等）的变更须经 **Supervisor** 评估跨队影响。
 - §3 高影响 / 不可逆操作的执行前确认要求，**不因编排层存在而放宽**。
 

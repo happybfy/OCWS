@@ -179,6 +179,8 @@ EVENT-task.completed-PRJ-022-web-fix-TASK-022-fix-brand-header-a1.md
 
 - **单队事件**（本队 `project.milestone` / `project.blocked` / `project.completed`）→ 由**本队 Captain（队长）**汇总后上报人类；
 - **跨队 / 全局事件**（跨队资源冲突、全局门禁）→ 由 **Supervisor（主管）** 汇总后上报人类；
+- **队员直接升级**：`ESCALATE-*` → `00-system/inbox/`；Supervisor 按 `rules/direct-escalation.md` 分级，L0/L1 先处置后汇报，L2/L3 升级人类；不等待人类转发；
+- **人类不在线**：按 `direct-escalation.md` §6.1 —— L0/L1 不等待；L2 可逆部分先行；L3 只隔离/备方案；待批项每日 09:00/21:00 汇总；
 - 单队运行时（仅一队在跑）人类可直连 Supervisor，无跨队混淆。
 
 > 路由原则：人类按队与 Captain 沟通；跨队/全局找 Supervisor。详见 `rules/authorization-boundary.md` §8 与项目 `CAPTAIN-LAYER` 规范。

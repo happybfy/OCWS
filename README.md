@@ -112,6 +112,7 @@ OCWS 已在 60 个真实项目中运行，涵盖：
 | [rules/push-notification.md](rules/push-notification.md) | 事件通知与人类通知分级 |
 | [rules/verification-rules.md](rules/verification-rules.md) | 门禁者验收标准与红线 |
 | [rules/authorization-boundary.md](rules/authorization-boundary.md) | 授权边界、高影响操作确认、证据分层 |
+| [rules/direct-escalation.md](rules/direct-escalation.md) | 直接升级与主管分级裁定：卡点直达主管、L0–L3 分级、人类不在线处理 |
 | [rules/project-schema.md](rules/project-schema.md) | 项目文件与 `infra.md` 规范 |
 | [rules/content-registry.md](rules/content-registry.md) | 内容发布状态追踪 |
 | [rules/kickoff-gate.md](rules/kickoff-gate.md) | 立项评审门：项目启动前先讨论确认、落实到文档、再放行 |

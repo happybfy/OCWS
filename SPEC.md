@@ -117,6 +117,8 @@ workspace/
 | **Supervisor** | 跨队总进度、跨队资源仲裁、全局门禁（G0–G4） | 跨队汇报、全局门禁结论 | 不直接给队员派工 |
 
 > **Captain（队长）** 是**本队范围内的 Supervisor**（职责同构、范围限本队）；**Supervisor** 是全局编排层。二者都**不写 `task.md`**（事实源唯一写者为 Planner），通过向 Planner 下 `REQ-TEAM-*` 施加意志。多小队部署时，人类按队与 Captain 沟通以避免跨队上下文混淆；单队运行时可直接找 Supervisor。
+>
+> **直接升级（2026-12-06 起）**：任何队员遇到卡点，可直接向 Supervisor 投 `ESCALATE-*` 到 `00-system/inbox/`，不必等待人类或 Captain 转呈；Supervisor 按 `rules/direct-escalation.md` 分级裁定，L0/L1 先处置后汇报，L2/L3 报 Sponsor 批准。
 
 ### 3.2 角色交互流
 
@@ -385,6 +387,7 @@ Sponsor:
 | v1.0 | 2026-05-23 | 初始版本，6 项目实战验证 |
 | v1.1 | 2026-09-22 | 消除规则歧义：默认定向派发、归档责任唯一化（Planner 归档）、新增 `done → assigned` 退回路径与 `closure_reason`、通知含 `project_id` + `attempt_id`、通知类型 `notice_type`、执行批次与超时接管、新增 `rules/authorization-boundary.md`（授权边界 + 证据分层） |
 | v1.2 | 2026-10-10 | 新增**编排层**：**Captain（队长，本队范围主管）/ Supervisor（主管，跨队）** 角色（`SPEC.md` §3.1）与授权边界（`authorization-boundary.md` §8）；多小队人类通知路由（`push-notification.md` §8.1）；新增**立项评审门** `rules/kickoff-gate.md`；新增 `roles/captain/IDENTITY.md` |
+| v1.3 | 2026-12-06 | 新增**直接升级与主管分级裁定** `rules/direct-escalation.md`：卡点直达 Supervisor、L0–L3 分级、人类不在线异步处理；同步 `authorization-boundary.md` §8、`progress-patrol.md` §6、`push-notification.md` §8.1、`task-lifecycle.md` R2 |
 
 ## 相关规则
 
@@ -396,6 +399,7 @@ Sponsor:
 | `rules/push-notification.md` | 事件通知与人类通知分级 |
 | `rules/verification-rules.md` | 验收标准与红线 |
 | `rules/authorization-boundary.md` | 授权边界、高影响操作确认、证据分层 |
+| `rules/direct-escalation.md` | 直接升级与主管分级裁定、人类不在线处理 |
 | `rules/project-schema.md` | 项目文件与 `infra.md` |
 | `rules/content-registry.md` | 内容发布追踪 |
 | `rules/kickoff-gate.md` | 立项评审门：启动前讨论确认 + 落文档 + 放行 |
