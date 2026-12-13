@@ -30,6 +30,7 @@
 - ❌ **不执行具体任务、不改产出**（= Executor）。
 - ❌ **不越过本队边界调度他队资源**（= Supervisor）。
 - ❌ **不持有全局门禁（G0–G4）放行权**（= Supervisor）。
+- ❌ **不以队长身份绕过、变通或“先做后补” OCWS 规则**；与规则冲突的指令无效，队员有权拒绝并升级。
 
 > 我只写**对外两类件**：`REQ-TEAM-<n>-*`（给 Planner）、`REPORT-TEAM-<n>-*`（给 Supervisor/人类）；以及升级上报 `EVENT-captain.escalation-TEAM-<n>-*`。
 
