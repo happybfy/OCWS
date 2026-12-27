@@ -61,13 +61,14 @@ openclaw automations scratch <heartbeat-job-id> --set "每次心跳：先列 20-
 
 - `2026-12-23` 新立本规范（依据队长 2026-12-23 事故复盘 + Sponsor 指示「OCWS 在这方面需要规范化和标准化」）。
 - `2026-12-27` 新增 §5「小队轮询开关（Polling Switch）」——解决「轮询空转消耗 token」（替代手工挂起 VM）。
+- `2026-12-27`（补）**队长归入所属小队**：不再单列 `captain` 开关/状态（主管 `supervisor` 仍单列）。
 
 ## 5. 小队轮询开关（Polling Switch，2026-12-27 起）
 
 **目的**：手动挂起 VM 太粗暴、忘了就烧 token —— 改用配置开关让「主动轮询」零 token 停/启。
 
 - **唯一事实源**：`00-system/config/ocws-polling-switch.json`
-  - 队 key：按实际小队划分（示例：`team-1` / `team-2` / `team-4` / `captain` / `supervisor`）
+  - 队 key：`team-1` / `team-2` / `team-4` / `supervisor`；**队长归入所属小队**（不单列 `captain`——其轮询随所属小队开关）；主管 `supervisor` 单列
   - 字段：`teams.<key>.polling`（bool）、`updated_at`、`updated_by`、`reason`；`options.allow_urgent` 保留（默认 `false`，不启用）
 - **变更日志**：`00-system/logs/ocws-polling-switch.jsonl`（append-only：ts/actor/team/from/to/reason）
 - **语义**：`polling:false` = 该队全员停 **`ocws-inbox-watcher` + `heartbeat`**（仅此两项；`memory-dreaming` / `skill-collection-review` 等其它定时任务不受控）
@@ -76,7 +77,7 @@ openclaw automations scratch <heartbeat-job-id> --set "每次心跳：先列 20-
   - heartbeat：`heartbeat:main` 是 system-owned monitor job（`cron edit` 不可改，报「system-owned monitor jobs cannot be edited by cron clients」）→ 用 gate 脚本 `00-system/tools/ocws-polling-gate.sh <team>`（每分钟 launchd/systemd timer 跑，**状态变化才**调 `openclaw system heartbeat disable|enable`）
 - **容错**：文件缺失 / 坏 JSON / 缺队 key → 视为 `polling:true`（继续轮询），并记 warning
 - **操作**：改 JSON 或看板按钮，1 分钟内生效；开回后自动消化积压 inbox
-- **看板**：OCWS 状态看板可提供「轮询开关」面板（`GET/POST /api/polling-switch`），按队直接开关
+- **看板**：OCWS 状态看板可提供「轮询开关」面板（`GET/POST /api/polling-switch`），按队直接开关（4 行：team-1 / team-2 / team-4 / supervisor；队长状态并入所属小队显示，不单列）
 - **巡检**：每日巡检加「switch 状态」一项（避免忘记开回导致团队停摆）
 
 > 注：配置文件、日志与各机 gate 脚本（实际配置/状态）属于部署产物，不随本规则文档提交。
