@@ -118,6 +118,7 @@ OCWS 已在 60 个真实项目中运行，涵盖：
 | [rules/project-schema.md](rules/project-schema.md) | 项目文件与 `infra.md` 规范 |
 | [rules/content-registry.md](rules/content-registry.md) | 内容发布状态追踪 |
 | [rules/kickoff-gate.md](rules/kickoff-gate.md) | 立项评审门：项目启动前先讨论确认、落实到文档、再放行 |
+| [rules/heartbeat-polling.md](rules/heartbeat-polling.md) | 心跳与轮询机制：inbox watcher、monitor scratch、节拍矩阵、小队轮询开关（Polling Switch） |
 
 ## 依赖
 
